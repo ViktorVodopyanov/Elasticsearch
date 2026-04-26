@@ -38,3 +38,5 @@ C:\D\Elasticsearch\WebApplication1\WebApplication1\obj\Debug\net8.0\refint\WebAp
 C:\D\Elasticsearch\WebApplication1\WebApplication1\obj\Debug\net8.0\WebApplication1.pdb
 C:\D\Elasticsearch\WebApplication1\WebApplication1\obj\Debug\net8.0\WebApplication1.genruntimeconfig.cache
 C:\D\Elasticsearch\WebApplication1\WebApplication1\obj\Debug\net8.0\ref\WebApplication1.dll
+C:\D\Elasticsearch\WebApplication1\WebApplication1\bin\Debug\net8.0\RabbitMQ.Client.dll
+C:\D\Elasticsearch\WebApplication1\WebApplication1\obj\Debug\net8.0\WebApplication1.sourcelink.json

@@ -1,46 +1,45 @@
 ﻿using Elastic.Clients.Elasticsearch;
 using WebApplication1.Models;
 
-namespace WebApplication1.Services
+namespace WebApplication1.Services;
+
+public class ArticleSearchService
 {
-    public class ArticleSearchService
+    private const string IndexName = "articles";
+
+    private readonly ElasticsearchClient _client;
+
+    public ArticleSearchService(ElasticsearchClient client)
     {
-        private const string IndexName = "articles";
+        _client = client;
+    }
 
-        private readonly ElasticsearchClient _client;
+    public async Task IndexAsync(ArticleDocument document)
+    {
+        var response = await _client.IndexAsync(document, i => i
+            .Index(IndexName)
+            .Id(document.Id)
+            .Refresh(Refresh.True)
+        );
 
-        public ArticleSearchService(ElasticsearchClient client)
+        if (!response.IsValidResponse)
         {
-            _client = client;
+            throw new InvalidOperationException("Ошибка индексации документа в Elasticsearch");
         }
+    }
 
-        public async Task IndexAsync(IEnumerable<ArticleDocument> documents)
-        {
-            var response = await _client.BulkAsync(b => b
-                .Index(IndexName)
-                .IndexMany(documents)
-                .Refresh(Refresh.True)
-            );
-
-            if (response.Errors)
-            {
-                throw new InvalidOperationException("Ошибка при Bulk-индексации документов");
-            }
-        }
-
-        public async Task<IReadOnlyCollection<ArticleDocument>> SearchAsync(string query)
-        {
-            var response = await _client.SearchAsync<ArticleDocument>(s => s
-                .Indices(IndexName)
-                .Query(q => q
-                    .MultiMatch(mm => mm
-                        .Query(query)
-                        .Fields(new[] { "title", "content" })
-                    )
+    public async Task<IReadOnlyCollection<ArticleDocument>> SearchAsync(string query)
+    {
+        var response = await _client.SearchAsync<ArticleDocument>(s => s
+            .Indices(IndexName)
+            .Query(q => q
+                .MultiMatch(mm => mm
+                    .Query(query)
+                    .Fields(new[] { "title", "content" })
                 )
-            );
+            )
+        );
 
-            return response.Documents;
-        }
+        return response.Documents;
     }
 }

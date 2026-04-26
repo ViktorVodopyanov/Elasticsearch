@@ -50,6 +50,10 @@
               "target": "Package",
               "version": "[9.3.5, )"
             },
+            "RabbitMQ.Client": {
+              "target": "Package",
+              "version": "[7.2.1, )"
+            },
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.6.2, )"

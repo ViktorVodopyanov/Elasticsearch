@@ -20,6 +20,21 @@ services:
     networks:
       - elastic
 
+  rabbitmq:
+    image: rabbitmq:4.2.2-management
+    container_name: rabbitmq
+    hostname: rabbitmq
+    restart: always
+    environment:
+      RABBITMQ_DEFAULT_USER: rabbituser
+      RABBITMQ_DEFAULT_PASS: rabbitpassword
+      RABBITMQ_SERVER_ADDITIONAL_ERL_ARGS: "-rabbit disk_free_limit 2147483648"
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmqdata:/var/lib/rabbitmq
+
   kibana:
     image: docker.elastic.co/kibana/kibana:9.2.3
     container_name: kibana
@@ -33,9 +48,11 @@ services:
       - "5601:5601"
     networks:
       - elastic
+   
 
 volumes:
   esdata:
+  rabbitmqdata:
 
 networks:
   elastic:

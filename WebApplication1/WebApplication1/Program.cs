@@ -1,5 +1,6 @@
 using Elastic.Clients.Elasticsearch;
 using Elastic.Transport;
+using RabbitMQ.Client;
 using WebApplication1.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -21,6 +22,17 @@ builder.Services.AddSingleton(new ElasticsearchClient(settings));
 
 builder.Services.AddScoped<ArticleSearchService>();
 
+builder.Services.AddSingleton(new ConnectionFactory
+{
+    HostName = "localhost",
+    Port = 5672,
+    UserName = "rabbituser",
+    Password = "rabbitpassword"
+});
+
+builder.Services.AddSingleton<RabbitMqProducerService>();
+builder.Services.AddHostedService<ArticleIndexingBackgroundService>();
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -30,7 +42,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
+//app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
