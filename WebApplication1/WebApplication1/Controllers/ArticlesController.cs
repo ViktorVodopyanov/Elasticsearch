@@ -8,9 +8,9 @@ namespace WebApplication1.Controllers;
 [Route("api/articles")]
 public class ArticlesController : ControllerBase
 {
-    private readonly RabbitMqProducerService _producer;
+    private readonly ArticleKafkaProducer _producer;
 
-    public ArticlesController(RabbitMqProducerService producer)
+    public ArticlesController(ArticleKafkaProducer producer)
     {
         _producer = producer;
     }
@@ -18,11 +18,11 @@ public class ArticlesController : ControllerBase
     [HttpPost]
     public async Task<IActionResult> CreateArticle([FromBody] ArticleDocument article)
     {
-        await _producer.PublishArticleAsync(article);
+        await _producer.PublishAsync(article);
 
         return Accepted(new
         {
-            message = "Статья принята в обработку",
+            message = "Статья отправлена в Kafka",
             article.Id
         });
     }

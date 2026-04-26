@@ -3,24 +3,16 @@
   "WorkspaceRootPath": "C:\\D\\Elasticsearch\\WebApplication1\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\services\\articlekafkaproducer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\articlekafkaproducer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\services\\rabbitmqproducerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\rabbitmqproducerservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\services\\articlesearchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\articlesearchservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\models\\articledocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\articledocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\services\\articleindexingbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\services\\articleindexingbackgroundservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\controllers\\searchcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -29,6 +21,10 @@
     {
       "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\controllers\\articlescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\controllers\\articlescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|c:\\d\\elasticsearch\\webapplication1\\webapplication1\\models\\articledocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A5130534-0757-40F4-9F3E-73833D3FC269}|WebApplication1\\WebApplication1.csproj|solutionrelative:webapplication1\\models\\articledocument.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -38,7 +34,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 6,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Bookmark",
@@ -46,39 +42,26 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "ArticleIndexingBackgroundService.cs",
-              "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Services\\ArticleIndexingBackgroundService.cs",
-              "RelativeDocumentMoniker": "WebApplication1\\Services\\ArticleIndexingBackgroundService.cs",
-              "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Services\\ArticleIndexingBackgroundService.cs",
-              "RelativeToolTip": "WebApplication1\\Services\\ArticleIndexingBackgroundService.cs",
-              "ViewState": "AgIAADYAAAAAAAAAAADwv1cAAAABAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "ArticleKafkaProducer.cs",
+              "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Services\\ArticleKafkaProducer.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Services\\ArticleKafkaProducer.cs",
+              "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Services\\ArticleKafkaProducer.cs",
+              "RelativeToolTip": "WebApplication1\\Services\\ArticleKafkaProducer.cs",
+              "ViewState": "AgIAAAEAAAAAAAAAAAAgwB4AAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-26T22:24:34.987Z",
+              "WhenOpened": "2026-04-26T23:03:35.689Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "RabbitMqProducerService.cs",
-              "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Services\\RabbitMqProducerService.cs",
-              "RelativeDocumentMoniker": "WebApplication1\\Services\\RabbitMqProducerService.cs",
-              "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Services\\RabbitMqProducerService.cs",
-              "RelativeToolTip": "WebApplication1\\Services\\RabbitMqProducerService.cs",
-              "ViewState": "AgIAABQAAAAAAAAAAAAswDQAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-26T22:09:08.948Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 3,
               "Title": "SearchController.cs",
               "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Controllers\\SearchController.cs",
               "RelativeDocumentMoniker": "WebApplication1\\Controllers\\SearchController.cs",
               "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Controllers\\SearchController.cs",
               "RelativeToolTip": "WebApplication1\\Controllers\\SearchController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-26T21:38:19.56Z",
               "EditorCaption": ""
@@ -91,14 +74,40 @@
               "RelativeDocumentMoniker": "WebApplication1\\Services\\ArticleSearchService.cs",
               "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Services\\ArticleSearchService.cs",
               "RelativeToolTip": "WebApplication1\\Services\\ArticleSearchService.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAuwCcAAAANAAAAAAAAAA==",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAmwCcAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-26T21:35:08.832Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
+              "Title": "ArticlesController.cs",
+              "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Controllers\\ArticlesController.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\ArticlesController.cs",
+              "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Controllers\\ArticlesController.cs",
+              "RelativeToolTip": "WebApplication1\\Controllers\\ArticlesController.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-26T22:25:12.964Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
+              "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Program.cs",
+              "RelativeToolTip": "WebApplication1\\Program.cs",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-26T21:33:04.219Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
               "Title": "ArticleDocument.cs",
               "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Models\\ArticleDocument.cs",
               "RelativeDocumentMoniker": "WebApplication1\\Models\\ArticleDocument.cs",
@@ -107,32 +116,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-26T21:34:41.368Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Program.cs",
-              "RelativeDocumentMoniker": "WebApplication1\\Program.cs",
-              "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Program.cs",
-              "RelativeToolTip": "WebApplication1\\Program.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAAAC0AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-26T21:33:04.219Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "ArticlesController.cs",
-              "DocumentMoniker": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Controllers\\ArticlesController.cs",
-              "RelativeDocumentMoniker": "WebApplication1\\Controllers\\ArticlesController.cs",
-              "ToolTip": "C:\\D\\Elasticsearch\\WebApplication1\\WebApplication1\\Controllers\\ArticlesController.cs",
-              "RelativeToolTip": "WebApplication1\\Controllers\\ArticlesController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-26T22:25:12.964Z",
               "EditorCaption": ""
             }
           ]
