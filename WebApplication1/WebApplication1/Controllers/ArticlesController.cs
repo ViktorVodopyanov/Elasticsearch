@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using WebApplication1.Data;
 using WebApplication1.Models;
-using WebApplication1.Services;
 
 namespace WebApplication1.Controllers;
 
@@ -8,21 +8,22 @@ namespace WebApplication1.Controllers;
 [Route("api/articles")]
 public class ArticlesController : ControllerBase
 {
-    private readonly ArticleKafkaProducer _producer;
+    private readonly ArticleDbContext _context;
 
-    public ArticlesController(ArticleKafkaProducer producer)
+    public ArticlesController(ArticleDbContext context)
     {
-        _producer = producer;
+        _context = context;
     }
 
     [HttpPost]
     public async Task<IActionResult> CreateArticle([FromBody] ArticleDocument article)
     {
-        await _producer.PublishAsync(article);
+        await _context.ArticleDocuments.AddAsync(article);
+        await _context.SaveChangesAsync();
 
         return Accepted(new
         {
-            message = "Статья отправлена в Kafka",
+            message = "Статья сохранена в MariaDB",
             article.Id
         });
     }

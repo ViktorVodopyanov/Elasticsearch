@@ -1,28 +1,23 @@
-using Confluent.Kafka;
 using Elastic.Clients.Elasticsearch;
 using Elastic.Transport;
+using Microsoft.EntityFrameworkCore;
+using WebApplication1.Data;
 using WebApplication1.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
-builder.Services.AddSingleton(new ProducerConfig
-{
-    BootstrapServers = "localhost:9094"
-});
+var connectionString = builder.Configuration.GetConnectionString("ArticleDbConnection");
 
-builder.Services.AddSingleton<IProducer<string, string>>(sp =>
+builder.Services.AddDbContext<ArticleDbContext>(options =>
 {
-    var config = sp.GetRequiredService<ProducerConfig>();
-    return new ProducerBuilder<string, string>(config).Build();
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
-
-builder.Services.AddSingleton<ArticleKafkaProducer>();
 
 var elasticSettings = new ElasticsearchClientSettings(new Uri("http://localhost:9200"))
     .Authentication(new BasicAuthentication("elastic", "elastic_password"))
-    .DefaultIndex("articles");
+    .DefaultIndex("cdc.article.ArticleDocuments");
 
 builder.Services.AddSingleton(new ElasticsearchClient(elasticSettings));
 builder.Services.AddScoped<ArticleSearchService>();

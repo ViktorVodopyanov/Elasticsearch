@@ -1,4 +1,28 @@
 services:
+  mariadb:
+    image: mariadb:11.2
+    container_name: mariadb
+    hostname: mariadb
+    restart: always
+    ports:
+      - "3306:3306"
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: article
+      MARIADB_USER: debezium
+      MARIADB_PASSWORD: dbz
+    command:
+      - --server-id=223344
+      - --log-bin=mysql-bin
+      - --binlog-format=ROW
+      - --binlog-row-image=FULL
+      - --binlog-expire-logs-seconds=604800
+      - --binlog-annotate-row-events=ON
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    networks:
+      - mariadbnet
+
   elasticsearch:
     image: docker.elastic.co/elasticsearch/elasticsearch:8.19.9
     container_name: elasticsearch
@@ -11,10 +35,10 @@ services:
       ES_JAVA_OPTS: "-Xms1g -Xmx1g"
     ports:
       - "9200:9200"
-    networks:
-      - elastic
     volumes:
       - esdata:/usr/share/elasticsearch/data
+    networks:
+      - elastic
 
   kafka:
     image: apache/kafka:3.9.1
@@ -48,27 +72,32 @@ services:
       CONNECT_BOOTSTRAP_SERVERS: kafka:9092
       CONNECT_REST_PORT: 8083
       CONNECT_REST_ADVERTISED_HOST_NAME: kafka-connect
-      CONNECT_GROUP_ID: kafka-connect-elastic
+      CONNECT_GROUP_ID: kafka-connect-cdc-elastic
       CONNECT_CONFIG_STORAGE_TOPIC: __connect-configs
       CONNECT_OFFSET_STORAGE_TOPIC: __connect-offsets
       CONNECT_STATUS_STORAGE_TOPIC: __connect-status
       CONNECT_CONFIG_STORAGE_REPLICATION_FACTOR: 1
       CONNECT_OFFSET_STORAGE_REPLICATION_FACTOR: 1
       CONNECT_STATUS_STORAGE_REPLICATION_FACTOR: 1
-      CONNECT_KEY_CONVERTER: org.apache.kafka.connect.storage.StringConverter
+      CONNECT_KEY_CONVERTER: org.apache.kafka.connect.json.JsonConverter
+      CONNECT_KEY_CONVERTER_SCHEMAS_ENABLE: "false"
       CONNECT_VALUE_CONVERTER: org.apache.kafka.connect.json.JsonConverter
       CONNECT_VALUE_CONVERTER_SCHEMAS_ENABLE: "false"
       CONNECT_PLUGIN_PATH: /usr/share/java,/usr/share/confluent-hub-components
     depends_on:
       - kafka
+      - mariadb
       - elasticsearch
     networks:
       - kafkanet
+      - mariadbnet
       - elastic
 
 volumes:
+  mariadb-data:
   esdata:
 
 networks:
   kafkanet:
+  mariadbnet:
   elastic:
